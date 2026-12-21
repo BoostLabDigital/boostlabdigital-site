@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FleetHaul Pro — BoostLab Digital</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-elevated: #161f33;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --success: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100dvh;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Top Nav */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 13, 22, 0.9);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 700; font-size: 0.98rem; letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+    .page-indicator {
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 999px;
+    }
+
+    /* Main Compact Viewport */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 16px 0;
+    }
+    .hero-compact { text-align: center; margin-bottom: 16px; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--success); margin-bottom: 6px;
+    }
+    h1 {
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
+      max-width: 780px; margin: 0 auto 8px;
+    }
+    .hero-compact p {
+      font-size: clamp(0.85rem, 1.3vw, 0.98rem);
+      color: var(--muted); max-width: 640px; margin: 0 auto;
+    }
+
+    /* 3-Column Feature & Real-Data Preview Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 768px) {
+      .grid-3 { grid-template-columns: 1fr; gap: 10px; }
+    }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tag {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 6px; display: block;
+    }
+    .box h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.015em; }
+    .box p { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
+    .preview-slot {
+      margin-top: 10px;
+      background: var(--surface-elevated);
+      border: 1px dashed rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.74rem;
+      color: var(--accent);
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Bottom Click-Through Bar */
+    .bottom-bar {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 12px 0;
+    }
+    .bar-inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .btn-back {
+      background: var(--surface-elevated); color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 16px; border-radius: 9px;
+      font-weight: 600; font-size: 0.86rem;
+      white-space: nowrap;
+    }
+    .btn-demo {
+      background: var(--accent); color: #04101d;
+      padding: 10px 18px; border-radius: 9px;
+      font-weight: 700; font-size: 0.88rem;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-dot"></span>
+        <span>BoostLab Digital</span>
+      </a>
+      <span class="page-indicator">Page 2 of 2 &bull; FleetHaul Pro</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero-compact">
+      <div class="eyebrow">Flagship Product &bull; Android &amp; Web</div>
+      <h1>FleetHaul Pro: Built by drivers, engineered for payroll.</h1>
+      <p>Fast daily run sheets, pre-start compliance, multi-trailer rego tracking, and one-tap CSV &amp; PDF exports—offline-ready anywhere in Australia.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="box">
+        <div>
+          <span class="tag">01 &bull; In-Cab Logging</span>
+          <h3>Run Sheets, Hours &amp; KMs</h3>
+          <p>Drivers log start/finish times, breaks, prime mover &amp; trailer regos, and trip notes in seconds with zero signal required.</p>
+        </div>
+        <div class="preview-slot">Live App Run-Sheet View &bull; Ready</div>
+      </div>
+
+      <div class="box">
+        <div>
+          <span class="tag">02 &bull; Audit-Ready PDFs</span>
+          <h3>Signed Daily &amp; Weekly Reports</h3>
+          <p>Generates clean, formatted PDF run sheets complete with driver signature, vehicle details, and itemized shift totals.</p>
+        </div>
+        <div class="preview-slot">Sample PDF Report &bull; Ready</div>
+      </div>
+
+      <div class="box">
+        <div>
+          <span class="tag">03 &bull; Instant Payroll CSV</span>
+          <h3>Direct to Office Spreadsheets</h3>
+          <p>Two taps on smoko exports structured CSV files that drop straight into payroll software—eliminating manual data entry.</p>
+        </div>
+        <div class="preview-slot">Sample CSV Export &bull; Ready</div>
+      </div>
+    </div>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="container bar-inner">
+      <a href="index.html" class="btn-back">&larr; Page 1: Overview</a>
+      <a href="https://vercel.app" target="_blank" class="btn-demo">Launch 48-Hr Live Demo &rarr;</a>
+    </div>
+  </div>
+</body>
+</html>
