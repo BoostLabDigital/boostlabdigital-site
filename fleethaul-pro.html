@@ -7,19 +7,18 @@
   <style>
     :root {
       --bg: #090d16;
-      --surface: #111827;
-      --surface-elevated: #161f33;
-      --border: rgba(255, 255, 255, 0.08);
+      --surface: rgba(17, 24, 39, 0.84);
+      --surface-elevated: rgba(22, 31, 51, 0.92);
+      --border: rgba(255, 255, 255, 0.14);
       --text: #f8fafc;
-      --muted: #94a3b8;
+      --muted: #cbd5e1;
       --accent: #38bdf8;
-      --success: #34d399;
+      --amber: #f59e0b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       height: 100%;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
       color: var(--text);
       -webkit-font-smoothing: antialiased;
     }
@@ -28,22 +27,30 @@
       flex-direction: column;
       justify-content: space-between;
       min-height: 100dvh;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(6, 9, 16, 0.56), rgba(6, 9, 16, 0.66)),
+        url('Background3.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
     }
     a { color: inherit; text-decoration: none; }
     .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    /* Top Nav */
     header {
       border-bottom: 1px solid var(--border);
-      background: rgba(9, 13, 22, 0.9);
+      background: rgba(9, 13, 22, 0.85);
+      backdrop-filter: blur(10px);
     }
     .nav {
       display: flex; align-items: center; justify-content: space-between;
-      height: 56px;
+      height: 52px;
     }
     .brand {
       display: flex; align-items: center; gap: 8px;
-      font-weight: 700; font-size: 0.98rem; letter-spacing: -0.02em;
+      font-weight: 700; font-size: 0.96rem; letter-spacing: -0.02em;
     }
     .brand-dot {
       width: 8px; height: 8px; border-radius: 50%;
@@ -51,76 +58,77 @@
       box-shadow: 0 0 10px var(--accent);
     }
     .page-indicator {
-      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+      font-size: 0.75rem; font-weight: 600; color: var(--muted);
       background: var(--surface); border: 1px solid var(--border);
       padding: 4px 10px; border-radius: 999px;
     }
 
-    /* Main Compact Viewport */
     main {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 16px 0;
+      padding: 14px 0;
     }
     .hero-compact { text-align: center; margin-bottom: 16px; }
     .eyebrow {
       display: inline-block;
-      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--success); margin-bottom: 6px;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 4px;
     }
     h1 {
-      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-size: clamp(1.3rem, 2.7vw, 2.05rem);
       font-weight: 800; letter-spacing: -0.03em; line-height: 1.15;
-      max-width: 780px; margin: 0 auto 8px;
+      max-width: 780px; margin: 0 auto 6px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
     }
     .hero-compact p {
-      font-size: clamp(0.85rem, 1.3vw, 0.98rem);
+      font-size: clamp(0.84rem, 1.3vw, 0.95rem);
       color: var(--muted); max-width: 640px; margin: 0 auto;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.85);
     }
 
-    /* 3-Column Feature & Real-Data Preview Grid */
-    .grid-3 {
+    .showcase-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
     }
     @media (max-width: 768px) {
-      .grid-3 { grid-template-columns: 1fr; gap: 10px; }
+      .showcase-grid { grid-template-columns: 1fr; gap: 12px; }
     }
-    .box {
+    .preview-card {
       background: var(--surface);
+      backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.7);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
     .tag {
+      display: inline-block;
       font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 6px; display: block;
+      color: var(--accent); margin-bottom: 6px;
     }
-    .box h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.015em; }
-    .box p { font-size: 0.82rem; color: var(--muted); line-height: 1.45; }
-    .preview-slot {
-      margin-top: 10px;
-      background: var(--surface-elevated);
+    .preview-card h3 { font-size: 0.98rem; font-weight: 700; margin-bottom: 6px; }
+    .preview-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.45; margin-bottom: 12px; }
+    .slot-box {
       border: 1px dashed rgba(56, 189, 248, 0.35);
-      border-radius: 8px;
-      padding: 10px;
-      font-size: 0.74rem;
-      color: var(--accent);
+      background: rgba(9, 13, 22, 0.55);
+      border-radius: 10px;
+      padding: 18px 12px;
       text-align: center;
-      font-weight: 600;
+      font-size: 0.76rem;
+      color: var(--muted);
     }
 
-    /* Bottom Click-Through Bar */
     .bottom-bar {
       border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 12px 0;
+      background: rgba(9, 13, 22, 0.88);
+      backdrop-filter: blur(10px);
+      padding: 9px 0;
     }
     .bar-inner {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -128,14 +136,23 @@
     .btn-back {
       background: var(--surface-elevated); color: var(--text);
       border: 1px solid var(--border);
-      padding: 10px 16px; border-radius: 9px;
-      font-weight: 600; font-size: 0.86rem;
+      padding: 8px 15px; border-radius: 9px;
+      font-weight: 600; font-size: 0.84rem;
       white-space: nowrap;
     }
-    .btn-demo {
+    .disclaimer {
+      font-size: 0.66rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.3;
+    }
+    @media (max-width: 640px) {
+      .disclaimer { display: none; }
+    }
+    .btn-enquire {
       background: var(--accent); color: #04101d;
-      padding: 10px 18px; border-radius: 9px;
-      font-weight: 700; font-size: 0.88rem;
+      padding: 8px 16px; border-radius: 9px;
+      font-weight: 700; font-size: 0.84rem;
       white-space: nowrap;
     }
   </style>
@@ -147,51 +164,52 @@
         <span class="brand-dot"></span>
         <span>BoostLab Digital</span>
       </a>
-      <span class="page-indicator">Page 2 of 2 &bull; FleetHaul Pro</span>
+      <span class="page-indicator">Page 3 of 3 &bull; FleetHaul Pro</span>
     </div>
   </header>
 
   <main class="container">
     <div class="hero-compact">
-      <div class="eyebrow">Flagship Product &bull; Android &amp; Web</div>
-      <h1>FleetHaul Pro: Built by drivers, engineered for payroll.</h1>
-      <p>Fast daily run sheets, pre-start compliance, multi-trailer rego tracking, and one-tap CSV &amp; PDF exports—offline-ready anywhere in Australia.</p>
+      <div class="eyebrow">Real-World Output &bull; Zero Manual Entry</div>
+      <h1>From mobile cab logbook to payroll-ready reports in two taps.</h1>
+      <p>Built for Australian linehaul and local multi-drop fleets—with instant Xero, MYOB, ATO Fuel Tax Credit, and signed PDF exports.</p>
     </div>
 
-    <div class="grid-3">
-      <div class="box">
+    <div class="showcase-grid">
+      <article class="preview-card">
         <div>
-          <span class="tag">01 &bull; In-Cab Logging</span>
-          <h3>Run Sheets, Hours &amp; KMs</h3>
-          <p>Drivers log start/finish times, breaks, prime mover &amp; trailer regos, and trip notes in seconds with zero signal required.</p>
+          <span class="tag">1. Mobile Cab Logbook</span>
+          <h3>Fast Offline Trip &amp; Fuel Entry</h3>
+          <p>Drivers log start/finish times, breaks, kilometres, and fuel &amp; AdBlue stops in seconds—even out of mobile range.</p>
         </div>
-        <div class="preview-slot">Live App Run-Sheet View &bull; Ready</div>
-      </div>
+        <div class="slot-box">Real-World App Screenshot &bull; Coming Next</div>
+      </article>
 
-      <div class="box">
+      <article class="preview-card">
         <div>
-          <span class="tag">02 &bull; Audit-Ready PDFs</span>
-          <h3>Signed Daily &amp; Weekly Reports</h3>
-          <p>Generates clean, formatted PDF run sheets complete with driver signature, vehicle details, and itemized shift totals.</p>
+          <span class="tag">2. Signed A4 PDF Report</span>
+          <h3>Audit-Ready Weekly Run Sheet</h3>
+          <p>Generates clean, legible A4 PDF summaries with total hours, kilometres, fuel dockets, and driver sign-off.</p>
         </div>
-        <div class="preview-slot">Sample PDF Report &bull; Ready</div>
-      </div>
+        <div class="slot-box">Completed A4 PDF Preview &bull; Coming Next</div>
+      </article>
 
-      <div class="box">
+      <article class="preview-card">
         <div>
-          <span class="tag">03 &bull; Instant Payroll CSV</span>
-          <h3>Direct to Office Spreadsheets</h3>
-          <p>Two taps on smoko exports structured CSV files that drop straight into payroll software—eliminating manual data entry.</p>
+          <span class="tag">3. Payroll &amp; ATO CSVs</span>
+          <h3>Direct Xero, MYOB &amp; Fuel Tax Ledgers</h3>
+          <p>Eliminates Friday data entry with structured CSV files ready for payroll import and ATO Fuel Tax Credit claims.</p>
         </div>
-        <div class="preview-slot">Sample CSV Export &bull; Ready</div>
-      </div>
+        <div class="slot-box">Payroll CSV Output Preview &bull; Coming Next</div>
+      </article>
     </div>
   </main>
 
   <div class="bottom-bar">
     <div class="container bar-inner">
-      <a href="index.html" class="btn-back">&larr; Page 1: Overview</a>
-      <a href="https://vercel.app" target="_blank" class="btn-demo">Launch 48-Hr Live Demo &rarr;</a>
+      <a href="overview.html" class="btn-back">&larr; Page 2: The Fix</a>
+      <span class="disclaimer">BoostLab Digital &bull; QLD, Australia &mdash; Coming soon to Google Play. Payroll, fuel &amp; trip record tool (not an NHVR-approved EWD).</span>
+      <a href="mailto:boostlabdigital.au@gmail.com" class="btn-enquire">Fleet Enquiries</a>
     </div>
   </div>
 </body>
